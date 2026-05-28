@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Profile Card</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        #profileCard {
+            background-color: white;
+            padding: 20px;
+            width: 320px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+        }
+
+        #profileImage {
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+
+        button {
+            margin: 5px;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .active-status {
+            background-color: lightgreen;
+            border: 2px solid green;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="profileCard">
+
+        <img 
+            id="profileImage"
+            src="https://placehold.co/100x100"
+            alt="Profile Image"
+        >
+
+        <h2 id="profileName">Jessica Rabbit</h2>
+
+        <p id="profileRole">Software Developer</p>
+
+        <p id="profileBio">
+            Passionate about coding and learning new technologies.
+        </p>
+
+        <button id="updateNameBtn">Update Name</button>
+
+        <button id="updateRoleBtn">Update Role</button>
+
+        <button id="toggleStatusBtn">Toggle Active Status</button>
+
+        <button id="changeImageBtn">Change Image</button>
+
+    </div>
+
+    <script>
+
+        // Select elements
+        const profileCard = document.getElementById("profileCard");
+        const profileName = document.getElementById("profileName");
+        const profileRole = document.getElementById("profileRole");
+        const profileImage = document.getElementById("profileImage");
+
+        const updateNameBtn = document.getElementById("updateNameBtn");
+        const updateRoleBtn = document.getElementById("updateRoleBtn");
+        const toggleStatusBtn = document.getElementById("toggleStatusBtn");
+        const changeImageBtn = document.getElementById("changeImageBtn");
+
+        // Update Name
+        updateNameBtn.addEventListener("click", function () {
+
+            const newName = prompt("Enter a new name:");
+
+            if (newName) {
+                profileName.textContent = newName;
+            }
+
+        });
+
+        // Update Role
+        updateRoleBtn.addEventListener("click", function () {
+
+            const newRole = prompt("Enter a new role:");
+
+            if (newRole) {
+                profileRole.textContent = newRole;
+            }
+
+        });
+
+        // Toggle Active Status
+        toggleStatusBtn.addEventListener("click", function () {
+
+            profileCard.classList.toggle("active-status");
+
+        });
+
+        // Change Profile Image
+        changeImageBtn.addEventListener("click", function () {
+
+            const newImageURL = prompt("Enter a new image URL:");
+
+            if (newImageURL) {
+                profileImage.src = newImageURL;
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
